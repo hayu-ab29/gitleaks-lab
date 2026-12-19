@@ -12,4 +12,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run Semgrep (diff-aware)
-        run: semgrep scan --config auto
+        run: semgrep scan --config auto --error
