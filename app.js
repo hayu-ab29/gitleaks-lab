@@ -20,4 +20,12 @@ app.get('/user', (req, res) => {
   });
 });
 
+
+// NEW VULNERABILITY: SQL Injection in a new route
+app.get("/admin", (req, res) => {
+  const role = req.query.role;
+  const query = "SELECT * FROM users WHERE username = \x27" + role + "\x27";
+  db.all(query, [], (err, rows) => res.json(rows));
+});
+
 app.listen(3000, () => console.log('Vulnerable app running on port 3000'));
